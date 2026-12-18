@@ -71,9 +71,7 @@ const TOTAL = 30;                       // Anzahl Tage
 const EXTS = ["jpg","jpeg","png","webp","JPG","JPEG","PNG"];
 const $ = id => document.getElementById(id);
 const found = {}, texts = {};
-const KEY = "30days-unlocked";
-let unlocked = {};
-try { unlocked = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+let unlocked = false;   // jedes Bild startet gesperrt
 let current = null;
 
 /* ---------- Bilder suchen: images/1.jpg ... images/30.jpg ---------- */
@@ -102,7 +100,7 @@ fetch("texte.txt").then(r => r.ok ? r.text() : "").then(t => {
     const m = l.match(/^\s*(\d+)\s*:\s*(.+)$/);
     if (m) texts[+m[1]] = m[2].trim();
   });
-  if (current && unlocked[current]) $("cap").textContent = texts[current] || "";
+  if (current && unlocked) $("cap").textContent = texts[current] || "";
 }).catch(() => {});
 
 /* ---------- Ansicht ---------- */
@@ -111,9 +109,9 @@ function show(d) {
   $("home").hidden = true; $("viewer").hidden = false;
   $("dayLabel").textContent = "Tag " + d + " von " + TOTAL;
   $("img").src = found[d]; $("img").alt = "Bild von Tag " + d;
-  const open = !!unlocked[d];
-  $("frame").classList.toggle("locked", !open);
-  $("cap").textContent = open ? (texts[d] || "") : "";
+  unlocked = false;
+  $("frame").classList.add("locked");
+  $("cap").textContent = "";
   const l = days(), i = l.indexOf(d);
   $("prev").disabled = i <= 0; $("next").disabled = i >= l.length - 1;
   window.scrollTo(0, 0);
@@ -121,8 +119,7 @@ function show(d) {
 function step(dir) { const l = days(), n = l[l.indexOf(current) + dir]; if (n) show(n); }
 $("start").onclick = () => show(days()[0]);
 $("unlock").onclick = () => {
-  unlocked[current] = true;
-  try { localStorage.setItem(KEY, JSON.stringify(unlocked)); } catch (e) {}
+  unlocked = true;
   $("frame").classList.remove("locked");
   $("cap").textContent = texts[current] || "";
 };
