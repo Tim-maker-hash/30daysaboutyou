@@ -29,12 +29,18 @@ h1{font-family:var(--head);font-weight:600;color:var(--deep);font-size:clamp(2.4
 .count{margin:22px 0 0;font-size:.95rem;opacity:.8}
 .top{font-family:var(--head);color:var(--deep);font-size:1.3rem;margin:0 0 14px}
 .frame{background:var(--white);padding:12px 12px 14px;border-radius:20px;box-shadow:0 10px 30px rgba(194,24,91,.25);display:inline-block;max-width:100%}
-.frame img{display:block;max-width:100%;max-height:58vh;border-radius:12px}
+.frame{position:relative}
+.frame img{display:block;max-width:100%;max-height:58vh;border-radius:12px;transition:filter .6s}
+.frame.locked img{filter:grayscale(1) blur(18px) brightness(.85)}
+.frame .unlock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.frame .unlock:hover{transform:translate(-50%,calc(-50% + 2px))}
+.frame:not(.locked) .unlock{display:none}
+.frame{overflow:hidden}
 .cap{min-height:3.2em;margin:16px auto 0;max-width:36ch;font-size:1.1rem;font-style:italic;background:rgba(255,255,255,.82);border-radius:18px;padding:10px 18px}
 .cap:empty{visibility:hidden}
 .nav{display:flex;gap:14px;margin-top:18px;justify-content:center}
 .link{background:none;border:0;font:inherit;color:var(--deep);text-decoration:underline;cursor:pointer;margin-top:18px}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.btn,.frame img{transition:none}}
 </style>
 </head>
 <body>
@@ -51,7 +57,7 @@ h1{font-family:var(--head);font-weight:600;color:var(--deep);font-size:clamp(2.4
 
 <section id="viewer" class="screen" hidden>
   <p class="top" id="dayLabel"></p>
-  <div class="frame"><img id="img" alt=""></div>
+  <div class="frame locked" id="frame"><img id="img" alt=""><button class="btn unlock" id="unlock" type="button">🔓 Freischalten</button></div>
   <p class="cap" id="cap"></p>
   <div class="nav">
     <button class="btn small" id="prev" type="button">Zurück</button>
@@ -65,6 +71,9 @@ const TOTAL = 30;                       // Anzahl Tage
 const EXTS = ["jpg","jpeg","png","webp","JPG","JPEG","PNG"];
 const $ = id => document.getElementById(id);
 const found = {}, texts = {};
+const KEY = "30days-unlocked";
+let unlocked = {};
+try { unlocked = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 let current = null;
 
 /* ---------- Bilder suchen: images/1.jpg ... images/30.jpg ---------- */
@@ -93,7 +102,7 @@ fetch("texte.txt").then(r => r.ok ? r.text() : "").then(t => {
     const m = l.match(/^\s*(\d+)\s*:\s*(.+)$/);
     if (m) texts[+m[1]] = m[2].trim();
   });
-  if (current) $("cap").textContent = texts[current] || "";
+  if (current && unlocked[current]) $("cap").textContent = texts[current] || "";
 }).catch(() => {});
 
 /* ---------- Ansicht ---------- */
@@ -102,13 +111,21 @@ function show(d) {
   $("home").hidden = true; $("viewer").hidden = false;
   $("dayLabel").textContent = "Tag " + d + " von " + TOTAL;
   $("img").src = found[d]; $("img").alt = "Bild von Tag " + d;
-  $("cap").textContent = texts[d] || "";
+  const open = !!unlocked[d];
+  $("frame").classList.toggle("locked", !open);
+  $("cap").textContent = open ? (texts[d] || "") : "";
   const l = days(), i = l.indexOf(d);
   $("prev").disabled = i <= 0; $("next").disabled = i >= l.length - 1;
   window.scrollTo(0, 0);
 }
 function step(dir) { const l = days(), n = l[l.indexOf(current) + dir]; if (n) show(n); }
 $("start").onclick = () => show(days()[0]);
+$("unlock").onclick = () => {
+  unlocked[current] = true;
+  try { localStorage.setItem(KEY, JSON.stringify(unlocked)); } catch (e) {}
+  $("frame").classList.remove("locked");
+  $("cap").textContent = texts[current] || "";
+};
 $("prev").onclick = () => step(-1);
 $("next").onclick = () => step(1);
 $("back").onclick = () => { $("viewer").hidden = true; $("home").hidden = false; };
