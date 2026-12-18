@@ -2,7 +2,7 @@
 # Zeilen mit # werden ignoriert. Zum Aktivieren einfach das # vorne entfernen.
 # Beispiel: 1: Mein Handy, das mich jeden Tag an dich erinnert.
 
-1: Mein Handy weil wir da am telefonieren waren, wo du meintest du willst schluss machen
+1: Mein Handy weil wir da am telefonieren waren, wo du meintest du willst eine Pause machen
 # 2: 
 # 3: 
 4: Meine Handyhülle, weil mich in der Schule jemand danach gefragt hat wo die her ist
