@@ -5,7 +5,7 @@
 1: Mein Handy weil wir da am telefonieren waren, wo du meintest du willst schluss machen
 # 2: 
 # 3: 
-# 4: 
+4: Meine Handyhülle, weil mich in der Schule jemand danach gefragt hat wo die her ist
 # 5: 
 # 6: 
 # 7: 
