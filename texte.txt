@@ -1,0 +1,3 @@
+# Beschreibungen. Pro Zeile: Tagnummer, Doppelpunkt, Text. Zeilen mit # werden ignoriert.
+1: Das war der erste Tag.
+2: Hier steht, woran mich das Bild erinnert hat.

@@ -1,0 +1,1 @@
+{"headers":[{"source":"/(images|deko)/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=0, must-revalidate"}]},{"source":"/texte.txt","headers":[{"key":"Cache-Control","value":"public, max-age=0, must-revalidate"}]}]}

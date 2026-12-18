@@ -3,162 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>30 days about you</title>
+<title>30 Days About You</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#1c1a33; --dusk:#2f2759; --rose:#f4a6b7; --butter:#ffe3a3; --mist:#efe9f7;
-  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
-}
+:root{--bg1:#ffd6e8;--bg2:#ffb3d1;--pink:#ff5c9a;--deep:#c2185b;--ink:#6b1b45;--white:#fff;
+--head:'Fredoka',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0}
-body{
-  min-height:100vh; color:var(--mist); font-family:var(--sans); line-height:1.5;
-  background:radial-gradient(120% 80% at 50% 0%,var(--dusk) 0%,var(--ink) 65%) fixed;
-}
-main{max-width:640px;margin:0 auto;padding:56px 20px 72px}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,8vw,3.2rem);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
-.intro{font-family:var(--serif);font-style:italic;font-size:1.1rem;max-width:34ch;margin:0 0 36px;color:var(--rose)}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.day{
-  aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(239,233,247,.18);
-  background:transparent;color:rgba(239,233,247,.35);
-  font-family:var(--serif);font-size:1.25rem;cursor:default;
-  display:grid;place-items:center;transition:transform .15s,background .15s;
-}
-.day.open{
-  background:var(--butter);border-color:var(--butter);color:var(--ink);font-weight:600;cursor:pointer;
-  box-shadow:0 0 18px rgba(255,227,163,.35);
-}
-.day.open:hover,.day.open:focus-visible{transform:scale(1.08);background:var(--rose);border-color:var(--rose);box-shadow:0 0 22px rgba(244,166,183,.5)}
-.day:focus-visible{outline:2px solid var(--mist);outline-offset:3px}
-.hint{margin-top:28px;font-size:.9rem;color:rgba(239,233,247,.6)}
-dialog{
-  border:0;padding:0;background:transparent;color:var(--mist);
-  width:min(94vw,720px);max-height:94vh;overflow:visible;
-}
-dialog::backdrop{background:rgba(14,12,30,.88)}
-.card{display:flex;flex-direction:column;align-items:center;gap:14px}
-.card img{max-width:100%;max-height:70vh;border-radius:10px;display:block;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-.card h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;margin:0}
-.card p{margin:0;text-align:center;max-width:44ch;color:var(--rose);font-family:var(--serif);font-style:italic}
-.nav{display:flex;gap:10px;margin-top:4px}
-.nav button{
-  font:inherit;color:var(--mist);background:rgba(239,233,247,.1);border:1px solid rgba(239,233,247,.25);
-  border-radius:999px;padding:8px 18px;cursor:pointer;
-}
-.nav button:hover{background:rgba(239,233,247,.2)}
-.nav button:disabled{opacity:.3;cursor:default}
-.nav button:focus-visible{outline:2px solid var(--butter);outline-offset:2px}
-@media (max-width:420px){.grid{gap:8px}.day{font-size:1.05rem}}
-@media (prefers-reduced-motion:reduce){.day{transition:none}}
+html,body{margin:0;height:100%}
+body{font-family:var(--body);color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;overflow-x:hidden}
+#deko{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#deko img{position:absolute;width:72px;height:72px;object-fit:contain;opacity:.85}
+.screen{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px}
+.screen[hidden]{display:none}
+.panel{background:rgba(255,255,255,.82);border-radius:28px;padding:36px 28px;max-width:520px;width:100%;box-shadow:0 10px 40px rgba(194,24,91,.18)}
+h1{font-family:var(--head);font-weight:600;color:var(--deep);font-size:clamp(2.4rem,11vw,3.8rem);line-height:1.05;margin:0 0 12px}
+.sub{font-size:1.15rem;margin:0 0 28px}
+.btn{font-family:var(--head);font-size:1.15rem;color:var(--white);background:var(--pink);border:0;border-radius:999px;padding:14px 34px;cursor:pointer;box-shadow:0 6px 0 var(--deep);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--deep)}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.btn:focus-visible,.link:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.btn.small{font-size:1rem;padding:10px 24px;box-shadow:0 4px 0 var(--deep)}
+.count{margin:22px 0 0;font-size:.95rem;opacity:.8}
+.top{font-family:var(--head);color:var(--deep);font-size:1.3rem;margin:0 0 14px}
+.frame{background:var(--white);padding:12px 12px 14px;border-radius:20px;box-shadow:0 10px 30px rgba(194,24,91,.25);display:inline-block;max-width:100%}
+.frame img{display:block;max-width:100%;max-height:58vh;border-radius:12px}
+.cap{min-height:3.2em;margin:16px auto 0;max-width:36ch;font-size:1.1rem;font-style:italic;background:rgba(255,255,255,.82);border-radius:18px;padding:10px 18px}
+.cap:empty{visibility:hidden}
+.nav{display:flex;gap:14px;margin-top:18px;justify-content:center}
+.link{background:none;border:0;font:inherit;color:var(--deep);text-decoration:underline;cursor:pointer;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1 id="title"></h1>
-  <p class="intro" id="intro"></p>
-  <div class="grid" id="grid" role="list"></div>
-  <p class="hint" id="hint"></p>
-</main>
+<div id="deko" aria-hidden="true"></div>
 
-<dialog id="dlg" aria-label="Bild des Tages">
-  <div class="card">
-    <h2 id="dTitle"></h2>
-    <img id="dImg" alt="">
-    <p id="dCap"></p>
-    <div class="nav">
-      <button id="prev" type="button">Zurück</button>
-      <button id="close" type="button">Schließen</button>
-      <button id="next" type="button">Weiter</button>
-    </div>
+<section id="home" class="screen">
+  <div class="panel">
+    <h1>30 Days About You</h1>
+    <p class="sub">Jeden Tag ein Bild, das mich an dich erinnert.</p>
+    <button class="btn" id="start" type="button" disabled>Start</button>
+    <p class="count" id="count"></p>
   </div>
-</dialog>
+</section>
+
+<section id="viewer" class="screen" hidden>
+  <p class="top" id="dayLabel"></p>
+  <div class="frame"><img id="img" alt=""></div>
+  <p class="cap" id="cap"></p>
+  <div class="nav">
+    <button class="btn small" id="prev" type="button">Zurück</button>
+    <button class="btn small" id="next" type="button">Weiter</button>
+  </div>
+  <button class="link" id="back" type="button">Zur Übersicht</button>
+</section>
 
 <script>
-/* ===== HIER ANPASSEN ===== */
-const TITLE = "30 days about you";
-const INTRO = "Jeden Tag ein Bild, das mich an dich erinnert hat.";
-const TOTAL = 30;
-// Optional: kurzer Text unter dem Bild. Nummer = Tag.
-const CAPTIONS = {
-  // 1: "Das war der Anfang.",
-  // 2: "Dein Lieblingswetter.",
-};
-/* ========================= */
-
+const TOTAL = 30;                       // Anzahl Tage
 const EXTS = ["jpg","jpeg","png","webp","JPG","JPEG","PNG"];
-const found = {};              // Tag -> Bild-URL
-const grid = document.getElementById("grid");
-const dlg = document.getElementById("dlg");
+const $ = id => document.getElementById(id);
+const found = {}, texts = {};
 let current = null;
 
-document.getElementById("title").textContent = TITLE;
-document.getElementById("intro").textContent = INTRO;
-
-const buttons = {};
-for (let d = 1; d <= TOTAL; d++) {
-  const b = document.createElement("button");
-  b.className = "day"; b.type = "button"; b.textContent = d;
-  b.disabled = true; b.setAttribute("role","listitem");
-  b.setAttribute("aria-label", "Tag " + d + " (noch nicht da)");
-  b.addEventListener("click", () => show(d));
-  grid.appendChild(b); buttons[d] = b;
-  probe(d);
-}
-
+/* ---------- Bilder suchen: images/1.jpg ... images/30.jpg ---------- */
 function probe(d, i = 0) {
-  if (i >= EXTS.length) return;
-  const url = "images/" + d + "." + EXTS[i];
-  const img = new Image();
-  img.onload = () => {
-    found[d] = url;
-    const b = buttons[d];
-    b.disabled = false; b.classList.add("open");
-    b.setAttribute("aria-label", "Tag " + d + " öffnen");
-    updateHint();
-  };
-  img.onerror = () => probe(d, i + 1);
-  img.src = url;
+  return new Promise(res => {
+    if (i >= EXTS.length) return res();
+    const url = "images/" + d + "." + EXTS[i], im = new Image();
+    im.onload = () => { found[d] = url; refresh(); res(); };
+    im.onerror = () => probe(d, i + 1).then(res);
+    im.src = url;
+  });
+}
+for (let d = 1; d <= TOTAL; d++) probe(d);
+
+function days() { return Object.keys(found).map(Number).sort((a,b)=>a-b); }
+function refresh() {
+  const n = days().length;
+  $("start").disabled = n === 0;
+  $("count").textContent = n === 0 ? "Das erste Bild kommt bald." :
+    n < TOTAL ? n + " von " + TOTAL + " Tagen sind schon da." : "Alle " + TOTAL + " Tage sind da.";
 }
 
-function updateHint() {
-  const n = Object.keys(found).length;
-  document.getElementById("hint").textContent =
-    n === 0 ? "" : n < TOTAL
-      ? n + " von " + TOTAL + " Tagen sind schon da. Die anderen kommen noch."
-      : "Alle " + TOTAL + " Tage sind da.";
-}
+/* ---------- Beschreibungen: texte.txt (Zeile "3: Text") ---------- */
+fetch("texte.txt").then(r => r.ok ? r.text() : "").then(t => {
+  t.split(/\r?\n/).forEach(l => {
+    const m = l.match(/^\s*(\d+)\s*:\s*(.+)$/);
+    if (m) texts[+m[1]] = m[2].trim();
+  });
+  if (current) $("cap").textContent = texts[current] || "";
+}).catch(() => {});
 
-function openDays() { return Object.keys(found).map(Number).sort((a,b)=>a-b); }
-
+/* ---------- Ansicht ---------- */
 function show(d) {
   current = d;
-  document.getElementById("dTitle").textContent = "Tag " + d;
-  const img = document.getElementById("dImg");
-  img.src = found[d]; img.alt = "Bild von Tag " + d;
-  document.getElementById("dCap").textContent = CAPTIONS[d] || "";
-  const list = openDays(), i = list.indexOf(d);
-  document.getElementById("prev").disabled = i <= 0;
-  document.getElementById("next").disabled = i >= list.length - 1;
-  if (!dlg.open) dlg.showModal();
+  $("home").hidden = true; $("viewer").hidden = false;
+  $("dayLabel").textContent = "Tag " + d + " von " + TOTAL;
+  $("img").src = found[d]; $("img").alt = "Bild von Tag " + d;
+  $("cap").textContent = texts[d] || "";
+  const l = days(), i = l.indexOf(d);
+  $("prev").disabled = i <= 0; $("next").disabled = i >= l.length - 1;
+  window.scrollTo(0, 0);
 }
-function step(dir) {
-  const list = openDays(), i = list.indexOf(current) + dir;
-  if (list[i]) show(list[i]);
-}
-document.getElementById("prev").onclick = () => step(-1);
-document.getElementById("next").onclick = () => step(1);
-document.getElementById("close").onclick = () => dlg.close();
-dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+function step(dir) { const l = days(), n = l[l.indexOf(current) + dir]; if (n) show(n); }
+$("start").onclick = () => show(days()[0]);
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("back").onclick = () => { $("viewer").hidden = true; $("home").hidden = false; };
 document.addEventListener("keydown", e => {
-  if (!dlg.open) return;
+  if ($("viewer").hidden) return;
   if (e.key === "ArrowLeft") step(-1);
   if (e.key === "ArrowRight") step(1);
 });
+let x0 = null;
+document.addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+document.addEventListener("touchend", e => {
+  if (x0 === null || $("viewer").hidden) return;
+  const dx = e.changedTouches[0].clientX - x0; x0 = null;
+  if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1);
+});
+
+/* ---------- Hintergrundmuster ----------
+   Eigene PNGs: deko/1.png, deko/2.png ... (bis 12). Ohne eigene Bilder
+   werden Schleifen und Herzen als Platzhalter gezeigt. */
+const uri = s => "data:image/svg+xml," + encodeURIComponent(s);
+const FALLBACK = [
+  uri("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 70'><path d='M50 35 8 8Q0 35 8 62Z' fill='#ff5c9a'/><path d='M50 35 92 8Q100 35 92 62Z' fill='#ff5c9a'/><circle cx='50' cy='35' r='11' fill='#e91e75'/></svg>"),
+  uri("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'><path d='M50 85C10 55 0 30 18 14 32 2 46 10 50 22 54 10 68 2 82 14 100 30 90 55 50 85Z' fill='#ff8fb8'/></svg>")
+];
+const deko = [];
+function probeDeko(n) {
+  return new Promise(res => {
+    const im = new Image(), url = "deko/" + n + ".png";
+    im.onload = () => { deko[n] = url; res(); };
+    im.onerror = res; im.src = url;
+  });
+}
+function buildDeko() {
+  const list = deko.filter(Boolean), src = list.length ? list : FALLBACK;
+  const layer = $("deko"), step = 130; layer.innerHTML = "";
+  const cols = Math.ceil(innerWidth / step) + 1, rows = Math.ceil(innerHeight / step) + 1;
+  let k = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++, k++) {
+    const im = document.createElement("img");
+    im.src = src[k % src.length]; im.alt = "";
+    im.style.left = (c * step + (r % 2 ? step / 2 : 0) - 30) + "px";
+    im.style.top = (r * step - 20) + "px";
+    im.style.transform = "rotate(" + ((k * 37) % 40 - 20) + "deg)";
+    layer.appendChild(im);
+  }
+}
+Promise.all(Array.from({length:12}, (_, i) => probeDeko(i + 1))).then(buildDeko);
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(buildDeko, 200); });
 </script>
 </body>
 </html>
