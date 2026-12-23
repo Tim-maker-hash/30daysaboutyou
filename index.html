@@ -40,13 +40,28 @@ h1{font-family:var(--head);font-weight:600;color:var(--deep);font-size:clamp(2.4
 .cap:empty{visibility:hidden}
 .nav{display:flex;gap:14px;margin-top:18px;justify-content:center}
 .link{background:none;border:0;font:inherit;color:var(--deep);text-decoration:underline;cursor:pointer;margin-top:18px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.timer b{display:block;font-family:var(--head);font-weight:600;color:var(--deep);font-size:clamp(2rem,10vw,3rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.timer span{font-size:.9rem}
 @media (prefers-reduced-motion:reduce){.btn,.frame img{transition:none}}
 </style>
 </head>
 <body>
 <div id="deko" aria-hidden="true"></div>
 
-<section id="home" class="screen">
+<section id="wait" class="screen">
+  <div class="panel">
+    <h1>Es ist noch nicht Weihnachten!</h1>
+    <div class="timer" role="timer">
+      <div><b id="tD">–</b><span>Tage</span></div>
+      <div><b id="tH">–</b><span>Stunden</span></div>
+      <div><b id="tM">–</b><span>Minuten</span></div>
+      <div><b id="tS">–</b><span>Sekunden</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="home" class="screen" hidden>
   <div class="panel">
     <h1>30 Days About You</h1>
     <p class="sub">Jeden Tag ein Bild, das mich an dich erinnert.</p>
@@ -84,7 +99,26 @@ function probe(d, i = 0) {
     im.src = url;
   });
 }
-for (let d = 1; d <= TOTAL; d++) probe(d);
+
+/* ---------- Countdown: vorher nur Hinweis und Timer, danach die normale Seite ---------- */
+const OPEN_AT = Date.parse("2026-12-24T00:00:00+01:00");   // 24.12.2026, 0:00 Uhr deutscher Zeit
+let ticker = null;
+function tick() {
+  const s = Math.ceil((OPEN_AT - Date.now()) / 1000);
+  if (s <= 0) {
+    clearInterval(ticker);
+    $("wait").hidden = true; $("home").hidden = false;
+    for (let d = 1; d <= TOTAL; d++) probe(d);
+    return;
+  }
+  const two = n => String(n).padStart(2, "0");
+  $("tD").textContent = Math.floor(s / 86400);
+  $("tH").textContent = two(Math.floor(s / 3600) % 24);
+  $("tM").textContent = two(Math.floor(s / 60) % 60);
+  $("tS").textContent = two(s % 60);
+}
+ticker = setInterval(tick, 1000);
+tick();
 
 function days() { return Object.keys(found).map(Number).sort((a,b)=>a-b); }
 function refresh() {

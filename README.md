@@ -9,6 +9,11 @@ Jeden Tag ein Bild. Die Seite läuft über Vercel und wird bei jedem Commit auf 
 2. Optional: In `texte.txt` eine Zeile ergänzen, z. B. `13: Dein Text zum Bild.`
 3. Committen. Nach etwa einer Minute ist das Bild auf der Seite.
 
+## Countdown
+
+Bis zum 24.12.2026, 0:00 Uhr (deutsche Zeit) zeigt die Seite nur „Es ist noch nicht Weihnachten!“ und einen Timer.
+Danach erscheint automatisch die normale Seite. Der Zeitpunkt steht in `index.html` bei `OPEN_AT`.
+
 ## Dateien
 
 - `index.html` – die Seite
