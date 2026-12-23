@@ -120,6 +120,7 @@ function probe(d, i = 0) {
 
 /* ---------- Countdown: vorher nur Hinweis und Timer, danach die normale Seite ---------- */
 const OPEN_AT = Date.parse("2026-12-24T00:00:00+01:00");   // 24.12.2026, 0:00 Uhr deutscher Zeit
+const LOCKED = true;   // true: Seite bleibt gesperrt, Timer steht auf 0 (nur mit Passwort). Zum Freischalten auf false setzen.
 let ticker = null;
 function openSite() {
   clearInterval(ticker);
@@ -128,8 +129,8 @@ function openSite() {
   for (let d = 1; d <= TOTAL; d++) probe(d);
 }
 function tick() {
-  const s = Math.ceil((OPEN_AT - Date.now()) / 1000);
-  if (s <= 0) return openSite();
+  const s = Math.max(0, Math.ceil((OPEN_AT - Date.now()) / 1000));
+  if (s <= 0 && !LOCKED) return openSite();
   const two = n => String(n).padStart(2, "0");
   $("tD").textContent = Math.floor(s / 86400);
   $("tH").textContent = two(Math.floor(s / 3600) % 24);
